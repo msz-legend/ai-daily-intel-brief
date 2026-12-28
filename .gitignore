@@ -1,2 +1,12 @@
 .DS_Store
 Thumbs.db
+
+# ai-daily-brief collector: caches and generated daily artifacts stay local
+__pycache__/
+*.py[cod]
+collector/data/
+collector/brief-*.json
+collector/draft-*.md
+collector/reading-*.md
+collector/scratch-*
+.env
