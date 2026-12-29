@@ -34,6 +34,15 @@ from typing import Any
 
 TZ = timezone(timedelta(hours=8))
 BASE = Path(__file__).resolve().parent
+
+# Windows consoles default to a legacy codepage; never crash on printing
+# unencodable characters from fetched content (keep the codepage, replace).
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(errors="replace")
+        except Exception:
+            pass
 DATA_DIR = BASE / "data"
 SEEN_FILE = BASE / "seen.json"
 
