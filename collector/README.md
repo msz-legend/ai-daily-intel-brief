@@ -66,9 +66,12 @@ Goal: broad recall first, then one ranked Top 10 plus horizontal technology them
 ## Running
 
 ```powershell
-# Any Python 3.11+ that has exa-py installed; use the interpreter your scheduler runs.
+# Python 3.10+, standard library only. Runs out of the box on the `feeds`
+# provider; `pip install exa-py` + EXA_API_KEY additionally enables `exa`.
 python collect.py --days 3 --min-stars 100
 ```
+
+Without `EXA_API_KEY` (or a key in `~/.agent-reach/config.yaml`) the `exa` provider reports `EXA_API_KEY not set` and the run continues on `feeds` alone — every provider is independent and weakly depended. `seen.json` ships with this repository, so cross-day `[已报]` de-duplication works from the first run.
 
 Add `--scratch` to write `scratch-draft-YYYYMMDD.md` / `scratch-brief-YYYYMMDD.json` and leave [seen.json](seen.json) untouched. Use it whenever you are testing the collector rather than producing the day's brief — a normal run marks everything it surfaces as already reported, which silently suppresses those items from the next real brief.
 
@@ -108,6 +111,6 @@ If this project later exposes Exa search as a tool to an LLM, use `exa.openai.we
 Call web_search before answering unless you're certain the answer can't have changed since your training cutoff.
 ```
 
-## Network prerequisites on this machine
+## Network notes (China mainland)
 
-Without the external APN route, these fail: `api.github.com` intermittently (`RemoteDisconnected`), `raw.githubusercontent.com` (`WinError 10054`), `r.jina.ai`, Google News RSS, and all `ddgs` endpoints. `trendshift.io` and the official blogs usually still work. With APN connected, all of them respond in 1–3 seconds, so verification of README/license/star counts becomes reliable.
+On a plain domestic connection these frequently fail: `api.github.com` intermittently (`RemoteDisconnected`), `raw.githubusercontent.com` (`WinError 10054`), `r.jina.ai`, Google News RSS, and all `ddgs` endpoints. `trendshift.io` and the official blogs usually still work. With an external proxy/APN route, all of them respond in 1–3 seconds, so verification of README/license/star counts becomes reliable. The collector degrades instead of failing: every unreachable source is reported in draft section 四.
